@@ -7,8 +7,6 @@ typedef struct ClaySettings {
   bool EnableSecondsHand;
   int SecondsVisibleTime;
   bool EnableDate;
-  bool EnableBattery;
-  bool EnableBatteryLine;
   bool EnableLogo;
   char LogoText[7];
   bool VibeOn;
@@ -25,7 +23,6 @@ typedef struct ClaySettings {
   GColor MinutesHandColor;
   GColor MinutesHandBorderColor;
   GColor SecondsHandColor;
-  GColor BatteryLineColor;
   GColor FGColor;
   bool ShadowOn;
   bool RemoveZero24h;

@@ -463,16 +463,6 @@ static void bluetooth_callback(bool connected) {
     #endif
 }
 
-static void battery_callback(BatteryChargeState state) {
-    s_battery_level = state.charge_percent;
-    snprintf(s_batt_text, sizeof(s_batt_text), "%d%%", s_battery_level);
-    layer_mark_dirty(s_weather_layer_1);
-    //#if defined (PBL_PLATFORM_EMERY) || defined (PBL_PLATFORM_GABBRO) || defined (PBL_PLATFORM_DIORITE) || defined (PBL_PLATFORM_FLINT)
-    #ifndef PBL_PLATFORM_APLITE
-    layer_mark_dirty(s_weather_layer_2);
-    #endif
-}
-
 // ---------------------------------------------------------------------------
 // Hand drawing
 // ---------------------------------------------------------------------------
@@ -716,8 +706,6 @@ static void prv_default_settings(void) {
   settings.EnableSecondsHand = true;
   settings.SecondsVisibleTime = 135;
   settings.EnableDate = true;
-  settings.EnableBattery = true;
-  settings.EnableBatteryLine = true;
   settings.EnableLogo = true;
   snprintf(settings.LogoText, sizeof(settings.LogoText), "%s", "HYBRID");
   settings.BackgroundColor1 = GColorWhite;
@@ -1082,7 +1070,6 @@ static void prv_inbox_received_handler(DictionaryIterator *iter, void *context) 
   Tuple *enable_seconds_t     = dict_find(iter, MESSAGE_KEY_EnableSecondsHand);
   Tuple *enable_secondsvisible_t = dict_find(iter, MESSAGE_KEY_SecondsVisibleTime);
   Tuple *enable_date_t        = dict_find(iter, MESSAGE_KEY_EnableDate);
-  Tuple *enable_battery_t     = dict_find(iter, MESSAGE_KEY_EnableBattery);
   Tuple *enable_logo_t        = dict_find(iter, MESSAGE_KEY_EnableLogo);
   Tuple *logotext_t           = dict_find(iter, MESSAGE_KEY_LogoText);
   Tuple *bwthemeselect_t      = dict_find(iter, MESSAGE_KEY_BWThemeSelect);
@@ -1225,11 +1212,6 @@ static void prv_inbox_received_handler(DictionaryIterator *iter, void *context) 
 
   if (fg_shape_t) {
     settings.ForegroundShape = fg_shape_t->value->int32 == 1;
-    settings_changed = true;
-  }
-
-  if (enable_battery_t) {
-    settings.EnableBattery = enable_battery_t->value->int32 == 1;
     settings_changed = true;
   }
 
@@ -2538,7 +2520,6 @@ static void prv_window_load(Window *window) {
     time_t now = time(NULL);
     prv_tick_time = *localtime(&now);
     s_connected = connection_service_peek_pebble_app_connection();
-    s_battery_level = battery_state_service_peek().charge_percent;
     update_cached_strings();
 
   #if defined PBL_BW || defined PBL_PLATFORM_BASALT || defined PBL_PLATFORM_CHALK
@@ -2576,10 +2557,9 @@ static void prv_window_load(Window *window) {
         get_step_count();
       display_step_count();
   }
-    
+
 
     tick_timer_service_subscribe(MINUTE_UNIT, tick_handler);
-    battery_state_service_subscribe(battery_callback);
     connection_service_subscribe((ConnectionHandlers){ .pebble_app_connection_handler = bluetooth_callback });
 
   if (settings.UseWeather) {
@@ -2657,7 +2637,6 @@ static void prv_window_unload(Window *window) {
   app_message_deregister_callbacks();
   connection_service_unsubscribe();
   health_service_events_unsubscribe();
-  battery_state_service_unsubscribe();
   tick_timer_service_unsubscribe();
   layer_destroy(s_canvas_layer);
   layer_destroy(s_bg_layer);
