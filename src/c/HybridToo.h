@@ -2,7 +2,7 @@
 #include <pebble.h>
 
 #define SETTINGS_KEY 869
-
+//test
 typedef struct ClaySettings {
   bool EnableSecondsHand;
   int SecondsVisibleTime;
