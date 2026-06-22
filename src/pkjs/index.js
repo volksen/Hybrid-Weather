@@ -636,7 +636,7 @@ function fetchWeather(lat, lon) {
       // UV
       var uv_index_max_ds      = Math.min(Math.round(json.daily.uv_index_max[0]), 10);
       var uv_index_day_ds      = Math.round(json.daily.uv_index_max[0]);
-      var uv_index_next_hour_ds = Math.min(Math.round(json.hourly.uv_index[0]), 10);
+      var uv_index_next_hour_ds = Math.min(Math.round(json.hourly.uv_index[1]), 10);
 
       // Rain daily = precipitation_probability_max,precipitation_sum,precipitation_probability_min,precipitation_probability_mean
       var rain_max_forecast_ds = Math.round(json.daily.precipitation_probability_max[0]);
@@ -646,9 +646,10 @@ function fetchWeather(lat, lon) {
       var rainfore_ds = raintouse(rainunits, rain_daily_amt_mm_ds, rain_daily_amt_inches_ds);
 
       //Rain hourly = precipitation,precipitation_probability
-      var rain_chance_next_hour_ds = Math.round(json.hourly.precipitation_probability[0]);
-      var rain_next_hour_mm_ds = Math.round(json.hourly.precipitation[0] * 10) ;
-      var rain_next_hour_inches_ds = Math.round(json.hourly.precipitation[0] * 10 / 25.4);
+      // Use index[1] for the next hour (index[0] is current hour)
+      var rain_chance_next_hour_ds = Math.round(json.hourly.precipitation_probability[1]);
+      var rain_next_hour_mm_ds = Math.round(json.hourly.precipitation[1] * 10) ;
+      var rain_next_hour_inches_ds = Math.round(json.hourly.precipitation[1] * 10 / 25.4);
       var rain_ds = raintouse(rainunits, rain_next_hour_mm_ds, rain_next_hour_inches_ds);
 
       //var pressure = Math.round(json.current.surface_pressure);

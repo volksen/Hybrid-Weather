@@ -44,9 +44,8 @@ static FFont *FCTX_Font;
 
 // Time and date
 static struct tm prv_tick_time;
-static int s_battery_level;
 static int s_connected;
-static char s_time_text[12], s_ampm_text[6], s_date_text[20], s_batt_text[8], s_logo_text[16];
+static char s_time_text[12], s_ampm_text[6], s_date_text[20], s_logo_text[16];
 static int s_month;
 static int s_day;
 static int s_weekday;
