@@ -131,14 +131,14 @@ const UIConfig __attribute__((section(".rodata"))) config = {
 //   .WindDirForeRect = {{{100+8+8,185+8-143-4},{200/6,52}}}, //ok
  // .RainRateRect = {{{100,198},{100,36}}}, //ok
 
-  .UVDayValueRect = {{{57,97},{25,25}}},     //UVI value daily forecast max
+  .UVDayValueRect = {{{57,97},{55,25}}},     //UV current / UV max
   .uv_arc_bounds = {{{51,98},{37,37}}},        //UV arc, right of centre, middle row
   .uv_arc_bounds_max = {{{49,96},{41,41}}},    //UVI daily forecast maximum
   .uv_arc_bounds_now = {{{46,93},{47,47}}},    //UVI Current
   .uv_icon = {{{39+ 35,71-3+56},{45,20}}}, 
 
-  .RainDayValueRect = {{{119-1,97+7+6},{25,25}}},     //UVI value daily forecast max
-  .Rain1hValueRect = {{{119-1,97},{25,25}}},     //UVI value daily forecast max
+  .RainDayValueRect = {{{119-1,97+7+6},{55,25}}},     //Rain daily amount / probability
+  .Rain1hValueRect = {{{119-1,97},{55,25}}},     //Rain in next hour / probability
   .Rain_arc_bounds = {{{112,98},{37,37}}},        //UV arc, right of centre, middle row
   .Rain_arc_bounds_max = {{{110,96},{41,41}}},    //UVI daily forecast maximum
   .Rain_arc_bounds_now = {{{107,93},{47,47}}},    //UVI Current
@@ -208,14 +208,14 @@ const UIConfig __attribute__((section(".rodata"))) config = {
 //   .WindDirForeRect = {{{72,136},{144/6,38}}},
  // .RainRateRect = {{{72,146},{72,27}}},
 
-  .UVDayValueRect = {{{57+29,98+13},{25,25}}},     //UVI value daily forecast max
+  .UVDayValueRect = {{{57+29,98+13},{55,25}}},     //UV current / UV max
   .uv_arc_bounds = {{{51+29,99+13},{37,37}}},        //UV arc, right of centre, middle row
   .uv_arc_bounds_max = {{{49+29,97+13},{41,41}}},    //UVI daily forecast maximum
   .uv_arc_bounds_now = {{{46+29,94+13},{47,47}}},    //UVI Current
   .uv_icon = {{{39+ 8+29,71-3+58+13+6},{45,20}}}, 
 
-  .RainDayValueRect = {{{119-1+29+4,97+7+6+13},{25,25}}},     //UVI value daily forecast max
-  .Rain1hValueRect = {{{119-1+29+4,97+13},{25,25}}},     //UVI value daily forecast max
+  .RainDayValueRect = {{{119-1+29+4,97+7+6+13},{55,25}}},     //Rain daily amount / probability
+  .Rain1hValueRect = {{{119-1+29+4,97+13},{55,25}}},     //Rain in next hour / probability
   .Rain_arc_bounds = {{{112+29+4,99+13},{37,37}}},        //UV arc, right of centre, middle row
   .Rain_arc_bounds_max = {{{110+29+4,97+13},{41,41}}},    //UVI daily forecast maximum
   .Rain_arc_bounds_now = {{{107+29+4,94+13},{47,47}}},    //UVI Current
@@ -2006,97 +2006,41 @@ static void weather2_update_proc(Layer *layer, GContext *ctx) {
              graphics_draw_text(ctx, "\U0000F00D", FontWeatherIconsSmall, uv_icon, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
              graphics_draw_text(ctx, "\U0000F084", FontWeatherIconsSmall, Rain_icon, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
 
-             int s_uvmax_level = settings.UVIndexMax;  //forecast max uv for the day, limited to max of 10 for dial
-             int s_uvnow_level = settings.UVIndexNow;  //mark on the circle, also limited to nmax of 10
-             int s_uvday_level = settings.UVIndexDay;  //forecast max uv for the day - value in the circle, not limited to a max of 10
-            //  int s_uvmax_level = 8;
-            //  int s_uvnow_level = 5;
-            //  int s_uvday_level = 15;
-            //(void)s_uvmax_level; (void)s_uvnow_level; (void)s_uvday_level;
-                    
-                    graphics_context_set_fill_color(ctx, settings.UVArcColor);
-                    int32_t angle_start = DEG_TO_TRIGANGLE(180+30);
-                    int32_t angle_end = DEG_TO_TRIGANGLE(360+180-30);
-                    uint16_t inset_thickness = 2;
-                    graphics_fill_radial(ctx,uv_arc_bounds,GOvalScaleModeFitCircle,inset_thickness,angle_start,angle_end);
+             int s_uvmax_level = settings.UVIndexMax;  //forecast max uv for the day
+             int s_uvnow_level = settings.UVIndexNow;  //current uv index
+             int s_uvday_level = settings.UVIndexDay;  //forecast max uv for the day
 
-                    graphics_context_set_fill_color(ctx, settings.UVMaxColor);// GColorBlack);
-                    //graphics_fill_rect(ctx, UVMaxRect, 0, GCornerNone);
-                                    
-                    int32_t angle_start_max = DEG_TO_TRIGANGLE(180+30);
-                    int32_t angle_end_max = DEG_TO_TRIGANGLE((180+30)+ ((360-60)*s_uvmax_level/10));
-                    uint16_t inset_thickness_max = 4;
-                    graphics_fill_radial(ctx,uv_arc_bounds_max,GOvalScaleModeFitCircle,inset_thickness_max,angle_start_max,angle_end_max);
-
-                    graphics_context_set_fill_color(ctx, settings.UVNowColor);
-                    //graphics_fill_rect(ctx,UVNowRect, 3, GCornersAll);
-                                    
-                        int32_t angle_start_now = DEG_TO_TRIGANGLE((180+30)+((360-60)*s_uvnow_level/10)-3);
-                        int32_t angle_end_now = DEG_TO_TRIGANGLE((180+30)+((360-60)*s_uvnow_level/10)+3);
-
-                    uint16_t inset_thickness_now = 8;
-                    graphics_fill_radial(ctx,uv_arc_bounds_now,GOvalScaleModeFitCircle,inset_thickness_now,angle_start_now,angle_end_now);
-
-                    char UVValueToDraw[4];
-                    snprintf(UVValueToDraw, sizeof(UVValueToDraw), "%d",s_uvday_level);
-                    //snprintf(UVValueToDraw, sizeof(UVValueToDraw), "%d", 10 );
+                    char UVValueToDraw[10];
                     graphics_context_set_text_color(ctx,settings.TextColor1);
-                    if (s_uvday_level<20){
-                      graphics_draw_text(ctx, UVValueToDraw, small_medium_font, UVDayValueRect, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
-                    }
-                    else{
-                      graphics_draw_text(ctx, UVValueToDraw, small_medium_font, UVDayValueRect, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
-                    }
+                    snprintf(UVValueToDraw, sizeof(UVValueToDraw), "%d / %d", s_uvnow_level, s_uvmax_level);
+                    graphics_draw_text(ctx, UVValueToDraw, small_medium_font, UVDayValueRect, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
 
-             int s_rainmax_level = settings.popmax; //change to be forecast probability or max prob of rain
+             int s_rainmax_level = settings.popmax; //probability of rain
              int s_rainmin_level = settings.popmin;
              int s_rainnow_level = settings.popstring;  //prob rain in next hour
-             int s_rainday_level = settings.rainfore;  //raistring is rain in the next hour, rainfore is the amount in next day, value in the circle 
-             int s_rain1h_level = settings.rainstring;
+             int s_rainday_level = settings.rainfore;  //rain amount in next day
+             int s_rain1h_level = settings.rainstring;  //rain amount in next hour
 
-                    
-                    graphics_context_set_fill_color(ctx, settings.UVArcColor);
-                    int32_t angle_start_r = DEG_TO_TRIGANGLE(180+30);
-                    int32_t angle_end_r = DEG_TO_TRIGANGLE(360+180-30);
-                    uint16_t inset_thickness_r = 2;
-                    graphics_fill_radial(ctx,Rain_arc_bounds,GOvalScaleModeFitCircle,inset_thickness_r,angle_start_r,angle_end_r);
+                    char RainValueToDraw[16];
+                    char Rain1hToDraw[16];
+                    graphics_context_set_text_color(ctx, settings.TextColor1);
 
-                    graphics_context_set_fill_color(ctx, settings.UVMaxColor);// GColorBlack);
-                    //graphics_fill_rect(ctx, UVMaxRect, 0, GCornerNone);
-                                    
-                    int32_t angle_start_max_r = DEG_TO_TRIGANGLE((180+30)+ ((360-60)*s_rainmin_level/100));
-                    int32_t angle_end_max_r = DEG_TO_TRIGANGLE((180+30)+ ((360-60)*s_rainmax_level/100));
-                    uint16_t inset_thickness_max_r = 4;
-                    graphics_fill_radial(ctx,Rain_arc_bounds_max,GOvalScaleModeFitCircle,inset_thickness_max_r,angle_start_max_r,angle_end_max_r);
-
-                    graphics_context_set_fill_color(ctx, settings.UVNowColor);
-                                    
-                        int32_t angle_start_now_r = DEG_TO_TRIGANGLE((180+30)+((360-60)*s_rainnow_level/100)-3);
-                        int32_t angle_end_now_r = DEG_TO_TRIGANGLE((180+30)+((360-60)*s_rainnow_level/100)+3);
-
-                    uint16_t inset_thickness_now_r = 8;
-                    graphics_fill_radial(ctx,Rain_arc_bounds_now,GOvalScaleModeFitCircle,inset_thickness_now_r,angle_start_now_r,angle_end_now_r);
-
-                    char RainValueToDraw [9];
-                    if (s_rainday_level<10){
-                    snprintf(RainValueToDraw, sizeof(RainValueToDraw), "0.%d", s_rainday_level % 10);
-                    }
-                    else{
-                     snprintf(RainValueToDraw, sizeof(RainValueToDraw), "%d.%d", s_rainday_level / 10, s_rainday_level % 10);
+                    // Format: "rain_in_next_hour mm / rain probability in the next hour"
+                    if (s_rain1h_level < 10) {
+                        snprintf(Rain1hToDraw, sizeof(Rain1hToDraw), "0.%d / %d%%", s_rain1h_level % 10, s_rainnow_level);
+                    } else {
+                        snprintf(Rain1hToDraw, sizeof(Rain1hToDraw), "%d.%d / %d%%", s_rain1h_level / 10, s_rain1h_level % 10, s_rainnow_level);
                     }
 
-                    char Rain1hToDraw [9];
-                    if (s_rain1h_level<10){
-                    snprintf(Rain1hToDraw, sizeof(Rain1hToDraw), "0.%d", s_rain1h_level % 10);
-                    }
-                    else{
-                     snprintf(Rain1hToDraw, sizeof(Rain1hToDraw), "%d.%d", s_rain1h_level / 10, s_rain1h_level % 10);
+                    // Format: "daily rain amount mm / rain probability for day"
+                    if (s_rainday_level < 10) {
+                        snprintf(RainValueToDraw, sizeof(RainValueToDraw), "0.%d / %d%%", s_rainday_level % 10, s_rainmax_level);
+                    } else {
+                        snprintf(RainValueToDraw, sizeof(RainValueToDraw), "%d.%d / %d%%", s_rainday_level / 10, s_rainday_level % 10, s_rainmax_level);
                     }
 
-                      graphics_context_set_text_color(ctx,settings.TextColor1);
-
-                      graphics_draw_text(ctx, RainValueToDraw, small_font, RainDayValueRect, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
-                      graphics_draw_text(ctx, Rain1hToDraw, small_font, Rain1hValueRect, GTextOverflowModeFill, GTextAlignmentCenter, NULL);             
+                    graphics_draw_text(ctx, Rain1hToDraw, small_font, Rain1hValueRect, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
+                    graphics_draw_text(ctx, RainValueToDraw, small_font, RainDayValueRect, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
 
 }
 #endif
