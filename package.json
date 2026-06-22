@@ -1,12 +1,11 @@
 {
-  "name": "HybridWeather",
-  "author": "astosia",
+  "name": "MyHybridWeather",
+  "author": "volksen",
   "version": "3.0.0",
   "keywords": [
     "analog",
-    "analogue",
     "hybrid",
-    "ksana"
+    "weather"
   ],
   "private": true,
   "dependencies": {
@@ -15,8 +14,8 @@
     "pebble-fctx-compiler": "^1.2.2"
   },
   "pebble": {
-    "displayName": "Hybrid Weather",
-    "uuid": "87b52118-6528-4614-9370-910d28eef1b7",
+    "displayName": "My Hybrid Weather",
+    "uuid": "1574d75d-3ac4-4363-9bfd-c49bcfbc0b87",
     "sdkVersion": "3",
     "enableMultiJS": true,
     "targetPlatforms": [

@@ -2098,10 +2098,10 @@ static void weather2_update_proc(Layer *layer, GContext *ctx) {
 
                     char RainValueToDraw [9];
                     if (s_rainday_level<10){
-                    snprintf(RainValueToDraw, sizeof(RainValueToDraw), "%d.%d", s_rainday_level / 10, (s_rainday_level % 10/10));
-                    }
+                    snprintf(RainValueToDraw, sizeof(RainValueToDraw), "%d.%d", s_rainday_level / 10, s_rainday_level % 10);  
+                  }
                     else{
-                     snprintf(RainValueToDraw, sizeof(RainValueToDraw), "%d", s_rainday_level / 10);  
+                     snprintf(RainValueToDraw, sizeof(RainValueToDraw), "%d", s_rainday_level / 10);
                     }
 
                     char Rain1hToDraw [9];
