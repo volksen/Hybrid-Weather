@@ -2256,33 +2256,18 @@ static void fg_update_proc(Layer *layer, GContext *ctx) {
     fctx_end_fill(&fctx);
   }
  
-  if (settings.EnableBattery) {
-    int battery_level = battery_state_service_peek().charge_percent;
-    char battperc[6];
-    snprintf(battperc, sizeof(battperc), "%d", battery_level);
+  // Display current temperature instead of battery
+  fctx_begin_fill(&fctx);
+  fctx_set_fill_color(&fctx, settings.TextColor1);
+  fctx_set_text_em_height(&fctx, FCTX_Font, config.info_font_size);
 
-    fctx_begin_fill(&fctx);
-    fctx_set_fill_color(&fctx, settings.TextColor1);
-    fctx_set_text_em_height(&fctx, FCTX_Font, config.info_font_size);
-
-    FPoint battery_pos = {
-      INT_TO_FIXED(bounds.size.w / 2 + config.xOffset),
-      INT_TO_FIXED(bounds.size.h / 2 + config.other_text_font_size + config.yOffsetBattery)
-    };
-    fctx_set_offset(&fctx, battery_pos);
-    fctx_draw_string(&fctx, battperc, FCTX_Font, GTextAlignmentLeft, FTextAnchorTop);
-
-    fixed_t battery_width = fctx_string_width(&fctx, battperc, FCTX_Font);
-
-    fctx_set_text_em_height(&fctx, FCTX_Font, config.other_text_font_size);
-    FPoint percent_pos = {
-      INT_TO_FIXED(bounds.size.w / 2 + config.xOffset) + battery_width,
-      INT_TO_FIXED(bounds.size.h / 2 + config.other_text_font_size + config.yOffsetPercent)
-    };
-    fctx_set_offset(&fctx, percent_pos);
-    fctx_draw_string(&fctx, "%", FCTX_Font, GTextAlignmentLeft, FTextAnchorTop);
-    fctx_end_fill(&fctx);
-  }
+  FPoint temp_pos = {
+    INT_TO_FIXED(bounds.size.w / 2 + config.xOffset),
+    INT_TO_FIXED(bounds.size.h / 2 + config.other_text_font_size + config.yOffsetBattery)
+  };
+  fctx_set_offset(&fctx, temp_pos);
+  fctx_draw_string(&fctx, settings.tempstring, FCTX_Font, GTextAlignmentLeft, FTextAnchorTop);
+  fctx_end_fill(&fctx);
  
 
 
@@ -2467,35 +2452,19 @@ static void fg_update_proc(Layer *layer, GContext *ctx) {
                        GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
   }
 
-  if (settings.EnableBattery) {
-    int battery_level = battery_state_service_peek().charge_percent;
-    char battperc[6];
-    snprintf(battperc, sizeof(battperc), "%d", battery_level);
+  // Display current temperature instead of battery
+  GSize temp_size = graphics_text_layout_get_content_size(
+    settings.tempstring, medium_font,
+    GRect(0, 0, bounds.size.w, config.info_font_size + 4),
+    GTextOverflowModeWordWrap, GTextAlignmentLeft
+  );
 
-    GSize batt_size = graphics_text_layout_get_content_size(
-      battperc, medium_font,
-      GRect(0, 0, bounds.size.w, config.info_font_size + 4),
-      GTextOverflowModeWordWrap, GTextAlignmentLeft
-    );
-    GSize percent_size = graphics_text_layout_get_content_size(
-      "%", small_font,
-      GRect(0, 0, bounds.size.w, 16),
-      GTextOverflowModeWordWrap, GTextAlignmentLeft
-    );
+  int temp_left = cx - temp_size.w / 2 + PBL_IF_ROUND_ELSE(22,19);
+  int temp_y = cy + config.other_text_font_size + config.yOffsetBattery - 8;
 
-    int total_batt_w = batt_size.w + 2 + percent_size.w;
-    int batt_left = cx - total_batt_w / 2 + PBL_IF_ROUND_ELSE(22,19);
-    int batt_y = cy + config.other_text_font_size + config.yOffsetBattery - 8;
-
-    graphics_draw_text(ctx, battperc, medium_font,
-      GRect(batt_left, batt_y, batt_size.w, batt_size.h),
-      GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
-
-    graphics_draw_text(ctx, "%", small_font,
-      GRect(batt_left + batt_size.w + 2, batt_y + batt_size.h - percent_size.h - 5,
-            percent_size.w, percent_size.h),
-      GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
-  }
+  graphics_draw_text(ctx, settings.tempstring, medium_font,
+    GRect(temp_left, temp_y, temp_size.w, temp_size.h),
+    GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
 
   #ifndef PBL_PLATFORM_APLITE
   if (settings.HealthOn) {

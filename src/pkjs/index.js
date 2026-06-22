@@ -573,7 +573,6 @@ function fetchWeather(lat, lon) {
     // ── Open-Meteo ──────────────────────────────────────────────────────────
     var urlds = "https://api.open-meteo.com/v1/forecast?" +
       "latitude=" + lat + "&longitude=" + lon +
-      "&minutely_15=precipitation" +
       "&hourly=uv_index,precipitation,precipitation_probability,surface_pressure" +
       "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset," +   
              "uv_index_max,wind_direction_10m_dominant,wind_speed_10m_mean," +  
@@ -581,7 +580,7 @@ function fetchWeather(lat, lon) {
              "precipitation_probability_max,precipitation_sum,precipitation_probability_min,precipitation_probability_mean" + 
       "&current=temperature_2m,precipitation,uv_index,weather_code," +
                "wind_speed_10m,wind_direction_10m,is_day" +
-      "&forecast_hours=2&forecast_days=1&forecast_minutely_15=5" +
+      "&forecast_hours=2&forecast_days=1" +
       "&timeformat=unixtime&wind_speed_unit=ms";  //&timezone=auto
 
     console.log("DSUrl= " + urlds);
