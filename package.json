@@ -15,7 +15,7 @@
   },
   "pebble": {
     "displayName": "My Hybrid Weather",
-    "uuid": "f7d6a529-618a-4931-893f-c1f9b7b9f5b0",
+    "uuid": "cbc25c05-fc1a-482b-9f27-254469a1874b",
     "sdkVersion": "3",
     "enableMultiJS": true,
     "targetPlatforms": [
