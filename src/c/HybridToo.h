@@ -3,7 +3,8 @@
 
 #define SETTINGS_KEY 869
 
-typedef struct ClaySettings {
+typedef struct ClaySettings
+{
   bool EnableSecondsHand;
   int SecondsVisibleTime;
   bool EnableDate;
@@ -11,7 +12,6 @@ typedef struct ClaySettings {
   bool EnableBatteryLine;
   bool EnableLogo;
   char LogoText[7];
-  bool VibeOn;
   int Font;
   char BWThemeSelect[4];
   char ThemeSelect[4];
@@ -41,8 +41,8 @@ typedef struct ClaySettings {
   bool UseUVI;
   bool HealthOn;
   int UpSlider;
- // char WeatherTemp [8];
- // char TempFore [10];
+  // char WeatherTemp [8];
+  // char TempFore [10];
   char moonstring[4];
   char sunsetstring[8];
   char sunrisestring[8];
@@ -58,9 +58,9 @@ typedef struct ClaySettings {
   char windiconavestring[4];
   char temphistring[10];
   int WeatherUnit;
-  char WindUnit [8];
-  //char WeatherProv [4];
-  #ifndef PBL_PLATFORM_APLITE
+  char WindUnit[8];
+// char WeatherProv [4];
+#ifndef PBL_PLATFORM_APLITE
   int rainstring;
   int popstring;
   int rainfore;
@@ -69,12 +69,12 @@ typedef struct ClaySettings {
   int UVIndexMax;
   int UVIndexNow;
   int UVIndexDay;
-  char RainUnit [8];
-  char PressureUnit [8];
+  char RainUnit[8];
+  char PressureUnit[8];
   int pressurenow;
   int pressure1h;
   int barotrend;
-  #endif
+#endif
   int Weathertimecapture;
   GColor UVMaxColor;
   GColor UVNowColor;
@@ -83,5 +83,3 @@ typedef struct ClaySettings {
 } __attribute__((__packed__)) ClaySettings;
 
 _Static_assert(sizeof(ClaySettings) <= 256, "ClaySettings exceeds Pebble 256-byte persist limit!");
-
-

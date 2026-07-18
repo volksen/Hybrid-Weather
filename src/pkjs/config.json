@@ -1,11 +1,7 @@
 [
   {
     "type": "heading",
-    "defaultValue": "Hybrid"
-  },
-  {
-    "type": "text",
-    "defaultValue": "<p>by astosia</p>"
+    "defaultValue": "My Hybrid Weather"
   },
   {
     "type": "section",
@@ -16,44 +12,12 @@
       },
       {
         "type": "toggle",
-        "messageKey": "HealthOn",
-        "label": "Steps Visible",
-        "defaultValue": false,
-        "capabilities": [
-          "HEALTH"
-        ]
-      },
-      {
-        "type": "toggle",
-        "label": "Custom Text visible",
-        "description": "If Steps is ON, custom text will not display",
-        "messageKey": "EnableLogo",
-        "defaultValue": true
-      },
-      {
-        "type": "input",
-        "messageKey": "LogoText",
-        "defaultValue": "HYBRID",
-        "label": "Custom Text",
-        "description": "Maximum 6 characters",
-        "attributes": {
-          "placeholder": "HYBRID"
-        }
-      },
-      {
-        "type": "toggle",
         "label": "Watchface Style",
         "messageKey": "ForegroundShape",
         "description": "Off = Rectangular, On = Round",
         "capabilities": [
           "RECT"
         ],
-        "defaultValue": false
-      },
-      {
-        "type": "toggle",
-        "label": "Digital Time visible",
-        "messageKey": "ShowTime",
         "defaultValue": true
       },
       {
@@ -74,18 +38,6 @@
         "label": "Remove leading zero from 24h time",
         "messageKey": "RemoveZero24h",
         "defaultValue": false
-      },
-      {
-        "type": "toggle",
-        "label": "Date visible",
-        "messageKey": "EnableDate",
-        "defaultValue": true
-      },
-      {
-        "type": "toggle",
-        "label": "Battery Value visible",
-        "messageKey": "EnableBattery",
-        "defaultValue": true
       },
       {
         "type": "toggle",

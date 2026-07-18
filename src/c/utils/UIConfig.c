@@ -1,7 +1,6 @@
 // #include <pebble.h>
 // #include "UIConfig.h"
 
-
 // #ifdef PBL_PLATFORM_EMERY
 // const UIConfig __attribute__((section(".rodata"))) config = {
 //   .BTxOffset = 8 + 25,
@@ -74,13 +73,13 @@
 //   .uv_arc_bounds = {{{51,98},{37,37}}},        //UV arc, right of centre, middle row
 //   .uv_arc_bounds_max = {{{49,96},{41,41}}},    //UVI daily forecast maximum
 //   .uv_arc_bounds_now = {{{46,93},{47,47}}},    //UVI Current
-//   .uv_icon = {{{39+ 35,71-3+56},{45,20}}}, 
+//   .uv_icon = {{{39+ 35,71-3+56},{45,20}}},
 
 //   .RainDayValueRect = {{{119,97},{25,25}}},     //UVI value daily forecast max
 //   .Rain_arc_bounds = {{{112,98},{37,37}}},        //UV arc, right of centre, middle row
 //   .Rain_arc_bounds_max = {{{110,96},{41,41}}},    //UVI daily forecast maximum
 //   .Rain_arc_bounds_now = {{{107,93},{47,47}}},    //UVI Current
-//   .Rain_icon = {{{116-35,71-3+27},{45,20}}}, 
+//   .Rain_icon = {{{116-35,71-3+27},{45,20}}},
 
 //   .TopTopLeftRect = {{{39,50-5},{45,21}}},            //Wind direction current
 //   .TopTopRightRect =  {{{116,50-5},{45,21}}},         //Wind direction forecast
@@ -150,13 +149,13 @@
 //   .uv_arc_bounds = {{{51,99},{37,37}}},        //UV arc, right of centre, middle row
 //   .uv_arc_bounds_max = {{{49,97},{41,41}}},    //UVI daily forecast maximum
 //   .uv_arc_bounds_now = {{{46,94},{47,47}}},    //UVI Current
-//   .uv_icon = {{{39+ 8,71-3+58},{45,20}}}, 
+//   .uv_icon = {{{39+ 8,71-3+58},{45,20}}},
 
 //   .RainDayValueRect = {{{119,98+4},{25,25}}},     //UVI value daily forecast max
 //   .Rain_arc_bounds = {{{112,99},{37,37}}},        //UV arc, right of centre, middle row
 //   .Rain_arc_bounds_max = {{{110,97},{41,41}}},    //UVI daily forecast maximum
 //   .Rain_arc_bounds_now = {{{107,94},{47,47}}},    //UVI Current
-//   .Rain_icon = {{{116-8,71-3+58},{45,20}}}, 
+//   .Rain_icon = {{{116-8,71-3+58},{45,20}}},
 
 //   .TopTopLeftRect = {{{50,50-5},{34,21}}},            //Wind direction current
 //   .TopTopRightRect =  {{{116,50-5},{34,21}}},         //Wind direction forecast
@@ -227,13 +226,13 @@
 //   .uv_arc_bounds = {{{51,99},{37,37}}},        //UV arc, right of centre, middle row
 //   .uv_arc_bounds_max = {{{49,97},{41,41}}},    //UVI daily forecast maximum
 //   .uv_arc_bounds_now = {{{46,94},{47,47}}},    //UVI Current
-//   .uv_icon = {{{39+ 8,71-3+58},{45,20}}}, 
+//   .uv_icon = {{{39+ 8,71-3+58},{45,20}}},
 
 //   .RainDayValueRect = {{{119,98+4},{25,25}}},     //UVI value daily forecast max
 //   .Rain_arc_bounds = {{{112,99},{37,37}}},        //UV arc, right of centre, middle row
 //   .Rain_arc_bounds_max = {{{110,97},{41,41}}},    //UVI daily forecast maximum
 //   .Rain_arc_bounds_now = {{{107,94},{47,47}}},    //UVI Current
-//   .Rain_icon = {{{116-8,71-3+58},{45,20}}}, 
+//   .Rain_icon = {{{116-8,71-3+58},{45,20}}},
 
 //   .TopTopLeftRect = {{{50,50-5},{34,21}}},            //Wind direction current
 //   .TopTopRightRect =  {{{116,50-5},{34,21}}},         //Wind direction forecast
@@ -252,7 +251,6 @@
 //   .BottomBottomLeftRect1 ={{{50,162},{50,21}}},       //sunrise icon
 //   .BottomBottomRightRect ={{{100,162},{50,21}}}       //sunset icon
 // };
-
 
 // #else // Basalt, Aplite, Diorite, Flint
 // const UIConfig __attribute__((section(".rodata"))) config = {
@@ -326,13 +324,13 @@
 //   .uv_arc_bounds = {{{51,99},{37,37}}},        //UV arc, right of centre, middle row
 //   .uv_arc_bounds_max = {{{49,97},{41,41}}},    //UVI daily forecast maximum
 //   .uv_arc_bounds_now = {{{46,94},{47,47}}},    //UVI Current
-//   .uv_icon = {{{39+ 8,71-3+58},{45,20}}}, 
+//   .uv_icon = {{{39+ 8,71-3+58},{45,20}}},
 
 //   .RainDayValueRect = {{{119,98},{25,25}}},     //UVI value daily forecast max
 //   .Rain_arc_bounds = {{{112,99},{37,37}}},        //UV arc, right of centre, middle row
 //   .Rain_arc_bounds_max = {{{110,97},{41,41}}},    //UVI daily forecast maximum
 //   .Rain_arc_bounds_now = {{{107,94},{47,47}}},    //UVI Current
-//   .Rain_icon = {{{116-8,71-3+58},{45,20}}}, 
+//   .Rain_icon = {{{116-8,71-3+58},{45,20}}},
 
 //   .TopTopLeftRect = {{{50,50-5},{34,21}}},            //Wind direction current
 //   .TopTopRightRect =  {{{116,50-5},{34,21}}},         //Wind direction forecast
