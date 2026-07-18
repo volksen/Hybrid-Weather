@@ -2410,21 +2410,22 @@ static void weather2_update_proc(Layer *layer, GContext *ctx)
   char RainValueToDraw[9];
   if (s_rainday_level < 10)
   {
-    snprintf(RainValueToDraw, sizeof(RainValueToDraw), "%d.%d", s_rainday_level / 10, s_rainday_level % 10);
+    snprintf(RainValueToDraw, sizeof(RainValueToDraw), "0.%d", s_rainday_level % 10);
   }
   else
   {
-    snprintf(RainValueToDraw, sizeof(RainValueToDraw), "%d", s_rainday_level / 10);
+    snprintf(RainValueToDraw, sizeof(RainValueToDraw), "%d.%d", s_rainday_level / 10, s_rainday_level % 10);
   }
 
   char Rain1hToDraw[9];
   if (s_rain1h_level < 10)
   {
-    snprintf(Rain1hToDraw, sizeof(Rain1hToDraw), "%d.%d", s_rain1h_level / 10, s_rain1h_level % 10);
+
+    snprintf(Rain1hToDraw, sizeof(Rain1hToDraw), "0.%d", s_rain1h_level % 10);
   }
   else
   {
-    snprintf(Rain1hToDraw, sizeof(Rain1hToDraw), "%d", s_rain1h_level / 10);
+    snprintf(Rain1hToDraw, sizeof(Rain1hToDraw), "%d.%d", s_rain1h_level / 10, s_rain1h_level % 10);
   }
 
   graphics_context_set_text_color(ctx, settings.TextColor1);
