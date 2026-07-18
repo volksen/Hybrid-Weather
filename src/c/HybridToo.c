@@ -765,7 +765,6 @@ static void prv_default_settings(void)
   settings.MinutesHandColor = PBL_IF_BW_ELSE(GColorWhite, GColorWhite);
   settings.MinutesHandBorderColor = PBL_IF_BW_ELSE(GColorBlack, GColorRed);
   settings.SecondsHandColor = PBL_IF_BW_ELSE(GColorBlack, GColorJaegerGreen);
-  settings.VibeOn = false;
   settings.FGColor = GColorBlack;
   settings.RemoveZero24h = false;
   settings.AddZero12h = false;
@@ -1159,7 +1158,6 @@ static void prv_inbox_received_handler(DictionaryIterator *iter, void *context)
   //(void)settings_changed;
   //(void)theme_settings_changed;
 
-  Tuple *vibe_t = dict_find(iter, MESSAGE_KEY_VibeOn);
   Tuple *enable_seconds_t = dict_find(iter, MESSAGE_KEY_EnableSecondsHand);
   Tuple *enable_secondsvisible_t = dict_find(iter, MESSAGE_KEY_SecondsVisibleTime);
   Tuple *enable_date_t = dict_find(iter, MESSAGE_KEY_EnableDate);
@@ -1259,12 +1257,6 @@ static void prv_inbox_received_handler(DictionaryIterator *iter, void *context)
   if (localampm_t)
   {
     settings.showlocalAMPM = localampm_t->value->int32 == 1;
-    settings_changed = true;
-  }
-
-  if (vibe_t)
-  {
-    settings.VibeOn = vibe_t->value->int32 != 0;
     settings_changed = true;
   }
 
